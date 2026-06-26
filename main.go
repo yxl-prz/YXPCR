@@ -1,18 +1,27 @@
 package main
 
 import (
+	"YXPCR/internal/ui"
+
+	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
-	"fyne.io/fyne/v2/widget"
 )
 
 func main() {
 	a := app.New()
-	w := a.NewWindow("YXPCR")
+	a.Settings().SetTheme(&ui.YXPCRTheme{})
 
-	w.SetContent(widget.NewButton(
-		"Click me",
-		func() { println("Hello!") },
-	))
+	if icon, err := fyne.LoadResourceFromPath("img/logo-sq.png"); err == nil {
+		a.SetIcon(icon)
+	}
+
+	w := a.NewWindow("YXPCR — Provider Cross-Referencer")
+
+	w.Resize(fyne.NewSize(560, 875))
+	w.SetMaster()
+
+	controller := ui.NewApp(a, w)
+	controller.ShowSearch()
 
 	w.ShowAndRun()
 }
